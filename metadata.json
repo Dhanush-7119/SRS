@@ -1,0 +1,6 @@
+{
+  "name": "DeX Sales",
+  "description": "Enterprise Autonomous Lead-to-Cash Platform by Colakin — B2B pipeline governance, CPQ quoting, order orchestration, invoicing, and real-time earned revenue.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
