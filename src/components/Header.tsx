@@ -3,198 +3,166 @@ import { AppView, RoleTier } from '../types/dex';
 
 interface HeaderProps {
   currentView: AppView;
-  onNavigate: (view: AppView) => void;
-  onOpenSignIn: () => void;
-  onOpenDemo: () => void;
+  onNavigateHomeSection: (sectionId: string) => void;
   onEnterWorkspace: () => void;
+  onOpenDemo: () => void;
+  onOpenSignIn: () => void;
   activeUser: { name: string; role: RoleTier } | null;
 }
 
-const NAV_ITEMS: { id: AppView; label: string }[] = [
-  { id: 'platform', label: 'Platform' },
-  { id: 'pipeline', label: 'Lead to Cash Pipeline' },
+const SECTION_LINKS: { id: string; label: string }[] = [
   { id: 'modules', label: 'Modules' },
-  { id: 'pricing', label: 'Pricing' },
-  { id: 'docs', label: 'Docs' },
-  { id: 'company', label: 'Company' },
+  { id: 'sales-path', label: 'Sales Path' },
+  { id: 'intelligence', label: 'Lead Scoring' },
+  { id: 'governance', label: 'Governance' },
+  { id: 'plans', label: 'Pricing' },
 ];
 
 export const Header: React.FC<HeaderProps> = ({
   currentView,
-  onNavigate,
-  onOpenSignIn,
-  onOpenDemo,
+  onNavigateHomeSection,
   onEnterWorkspace,
+  onOpenDemo,
+  onOpenSignIn,
   activeUser,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const handleNavClick = (view: AppView) => {
-    onNavigate(view);
+  const handleSectionClick = (sectionId: string) => {
     setMobileMenuOpen(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    onNavigateHomeSection(sectionId);
   };
 
   return (
-    <header className="fixed top-0 left-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] border-b border-slate-border/60">
-      {/* Announcement Bar */}
-      <div className="w-full bg-navy-canvas text-on-primary py-1.5 px-4 md:px-8 text-center text-[11px] font-semibold">
-        <div className="max-w-7xl mx-auto flex items-center justify-center gap-2 flex-wrap">
-          <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-primary-container text-on-primary text-[10px] uppercase tracking-wider font-bold">
-            New
-          </span>
-          <span className="text-inverse-on-surface">
-            Introducing DeX Sales 1.0 — Autonomous Lead-to-Cash Engineering.
-          </span>
-          <button
-            type="button"
-            onClick={() => handleNavClick('platform')}
-            className="inline-flex items-center text-electric-blue hover:text-white transition-colors font-semibold ml-1 cursor-pointer whitespace-nowrap"
-          >
-            Read the PRD
-            <span className="material-symbols-outlined text-[14px] ml-0.5">arrow_forward</span>
-          </button>
-        </div>
-      </div>
+    <header className="sticky top-0 z-40 bg-light-surface colakin-hero-glow border-b border-light-outline-variant">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 py-4 flex items-center justify-between gap-gutter-md lg:gap-gutter-lg">
+        {/* Colakin Brand Logo Left */}
+        <button
+          type="button"
+          onClick={() => handleSectionClick('top')}
+          className="inline-flex items-center gap-2.5 shrink-0 cursor-pointer rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+          aria-label="Colakin Home"
+        >
+          <img
+            src="/colakin-logo.png"
+            alt="Colakin"
+            className="h-9 sm:h-10 w-auto object-contain"
+          />
+        </button>
 
-      {/* Main Navigation Row */}
-      <div className="h-18 max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between gap-4">
-        <div className="flex items-center gap-8 min-w-0">
+        {/* Center 5 Floating Pill Nav Links (Exact Colakin Signature) */}
+        <nav
+          className="hidden lg:flex items-center gap-gutter-sm"
+          aria-label="Primary navigation"
+        >
+          {SECTION_LINKS.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => handleSectionClick(item.id)}
+              className="px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant shadow-sm font-label text-label-lg text-light-on-surface hover:border-light-primary hover:text-light-primary transition-colors duration-state-change ease-state-change cursor-pointer whitespace-nowrap"
+            >
+              {item.label}
+            </button>
+          ))}
+        </nav>
+
+        {/* Right: DeX Badge + Live CRM Mockup Trigger + Request a Demo CTA */}
+        <div className="flex items-center gap-2 sm:gap-gutter-md shrink-0">
           <button
             type="button"
-            onClick={() => handleNavClick('home')}
-            className="flex items-center gap-2 group text-left cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-primary rounded-md"
+            onClick={() => {
+              if (currentView === 'workspace') {
+                handleSectionClick('top');
+              } else {
+                onEnterWorkspace();
+              }
+            }}
+            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary font-headline text-headline-sm text-light-primary transition-colors cursor-pointer"
+            title={
+              currentView === 'workspace'
+                ? 'Back to Colakin DeX Website'
+                : 'Open Interactive DeX CRM Mockup'
+            }
           >
-            <div className="flex flex-col">
-              <div className="flex items-center gap-1 whitespace-nowrap">
-                <span className="text-xl text-on-surface tracking-tight font-extrabold font-display">
-                  DeX
-                </span>
-                <span className="w-2 h-2 rounded-full bg-primary-container inline-block shadow-[0_0_8px_#2563EB]" />
-                <span className="text-xl text-primary tracking-tight font-semibold ml-0.5 font-display">
-                  Sales
-                </span>
-                <span className="text-[11px] text-on-surface-variant font-normal ml-1 hidden sm:inline">
-                  by Colakin
-                </span>
-              </div>
-              <span className="text-[10px] text-outline uppercase tracking-wider -mt-0.5 hidden sm:block font-semibold">
-                Enterprise Sales Platform
+            <img src="/dex-logo.svg" alt="DeX" className="h-6 w-auto" />
+            <span className="text-[17px] font-bold">DeX</span>
+            <span className="ml-1 text-[11px] font-label font-semibold uppercase tracking-wide px-2 py-0.5 rounded-full bg-blue-soft text-light-primary">
+              {currentView === 'workspace' ? 'Exit CRM' : 'Live CRM'}
+            </span>
+          </button>
+
+          {activeUser && (
+            <button
+              type="button"
+              onClick={onOpenSignIn}
+              className="hidden xl:inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-xs font-label font-semibold text-light-on-surface hover:border-light-primary cursor-pointer"
+              title="Switch RBAC Persona"
+            >
+              <span className="material-symbols-outlined text-[16px] text-light-primary">
+                verified_user
               </span>
-            </div>
-          </button>
-
-          <nav className="hidden xl:flex items-center gap-5" aria-label="Main navigation">
-            {NAV_ITEMS.map((item) => {
-              const isActive = currentView === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => handleNavClick(item.id)}
-                  className={`text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1 border-b-2 ${
-                    isActive
-                      ? 'text-primary border-primary'
-                      : 'text-on-surface-variant border-transparent hover:text-on-surface'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              );
-            })}
-          </nav>
-        </div>
-
-        {/* Right Actions */}
-        <div className="flex items-center gap-2.5 shrink-0">
-          <button
-            type="button"
-            onClick={onOpenSignIn}
-            className="hidden md:inline-flex text-sm font-semibold text-on-surface-variant hover:text-on-surface px-3 py-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            {activeUser ? activeUser.name.split(' ')[0] : 'Sign In'}
-          </button>
+              <span>{activeUser.role}</span>
+            </button>
+          )}
 
           <button
             type="button"
             onClick={onOpenDemo}
-            className="hidden lg:inline-flex items-center text-sm font-semibold text-on-surface bg-surface-container-low hover:bg-surface-container px-4 py-2 rounded-lg transition-colors border border-slate-border/70 whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center justify-center gap-gutter-sm px-4 sm:px-6 py-2.5 sm:py-3 rounded-md bg-light-primary text-light-on-primary shadow-sm hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change cursor-pointer whitespace-nowrap"
           >
-            Schedule Demo
-          </button>
-
-          <button
-            type="button"
-            onClick={onEnterWorkspace}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-on-primary bg-primary-container hover:bg-royal-blue-dark px-4 py-2 rounded-lg transition-all shadow-[0_4px_14px_rgba(37,99,235,0.28)] whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            <span className="material-symbols-outlined text-[18px] text-amber-accent">
-              auto_awesome
-            </span>
-            <span>{currentView === 'workspace' ? 'Live Workspace' : 'Get Started with DeX'}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={onOpenSignIn}
-            title={activeUser ? `Signed in as ${activeUser.name} (${activeUser.role})` : 'Sign in to workspace'}
-            aria-label="Account profile"
-            className="w-8 h-8 rounded-full bg-primary hover:bg-royal-blue-dark flex items-center justify-center shrink-0 cursor-pointer transition-colors"
-          >
-            <span className="material-symbols-outlined text-on-primary text-[18px]">person</span>
+            <span className="font-label text-label-lg">Request a Demo</span>
           </button>
 
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="xl:hidden p-2 rounded-lg text-on-surface hover:bg-surface-container transition-colors cursor-pointer"
+            className="lg:hidden p-2 rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary cursor-pointer"
             aria-label="Toggle navigation menu"
+            aria-expanded={mobileMenuOpen}
           >
-            <span className="material-symbols-outlined text-[22px]">
+            <span className="material-symbols-outlined text-[20px]">
               {mobileMenuOpen ? 'close' : 'menu'}
             </span>
           </button>
         </div>
       </div>
 
-      {/* Mobile Dropdown Navigation */}
+      {/* Mobile Dropdown Drawer */}
       {mobileMenuOpen && (
-        <div className="xl:hidden bg-surface-container-lowest border-t border-slate-border px-4 py-4 shadow-lg">
-          <div className="flex flex-col gap-1">
-            {NAV_ITEMS.map((item) => (
+        <div className="lg:hidden bg-light-surface-container-lowest border-t border-light-outline-variant px-4 py-4 shadow-lg">
+          <div className="flex flex-col gap-2">
+            {SECTION_LINKS.map((item) => (
               <button
                 key={item.id}
                 type="button"
-                onClick={() => handleNavClick(item.id)}
-                className={`text-left px-3 py-2.5 rounded-lg text-sm font-semibold transition-colors cursor-pointer ${
-                  currentView === item.id
-                    ? 'bg-primary-fixed text-primary'
-                    : 'text-on-surface-variant hover:bg-surface-container-low'
-                }`}
+                onClick={() => handleSectionClick(item.id)}
+                className="text-left px-4 py-2.5 rounded-md font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary cursor-pointer"
               >
                 {item.label}
               </button>
             ))}
-            <div className="pt-3 mt-2 border-t border-slate-border flex flex-wrap gap-2">
+            <div className="pt-2 mt-1 border-t border-light-outline-variant flex gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onEnterWorkspace();
+                }}
+                className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-md border border-light-primary bg-blue-soft text-light-primary font-label text-label-lg cursor-pointer"
+              >
+                <img src="/dex-logo.svg" alt="" className="h-5 w-auto" />
+                <span>Open Live CRM</span>
+              </button>
               <button
                 type="button"
                 onClick={() => {
                   setMobileMenuOpen(false);
                   onOpenSignIn();
                 }}
-                className="flex-1 px-3 py-2 rounded-lg border border-slate-border text-sm font-semibold text-on-surface cursor-pointer"
+                className="px-4 py-2.5 rounded-md border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-lg cursor-pointer"
               >
-                Sign In
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenDemo();
-                }}
-                className="flex-1 px-3 py-2 rounded-lg bg-surface-container-low text-sm font-semibold text-primary cursor-pointer"
-              >
-                Schedule Demo
+                Roles
               </button>
             </div>
           </div>

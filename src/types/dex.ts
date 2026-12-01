@@ -1,12 +1,4 @@
-export type AppView =
-  | 'home'
-  | 'platform'
-  | 'pipeline'
-  | 'modules'
-  | 'pricing'
-  | 'docs'
-  | 'company'
-  | 'workspace';
+export type AppView = 'home' | 'workspace';
 
 export type WorkspaceTab =
   | 'leads'
@@ -20,14 +12,16 @@ export type WorkspaceTab =
 
 export type RoleTier =
   | 'Viewer'
+  | 'Partner Viewer'
   | 'BD User'
-  | 'Account Exec'
-  | 'Sales Manager'
-  | 'Finance Controller'
-  | 'Org Admin'
-  | 'Super Admin';
+  | 'Manager'
+  | 'Admin'
+  | 'Super Admin'
+  | 'Partner Admin';
 
-export type LeadTemperature = 'HOT' | 'WARM' | 'COLD';
+export type LeadTemperature = 'Hot' | 'Warm' | 'Cold';
+
+export type LeadStageStatus = 'Prospect' | 'Demo Done' | 'Qualified' | 'On Hold' | 'Lost';
 
 export interface BantState {
   budget: boolean;
@@ -40,19 +34,21 @@ export interface Lead {
   id: string;
   company: string;
   domain: string;
+  title: string;
   summary: string;
   contactName: string;
   contactTitle: string;
   contactEmail: string;
   owner: string;
+  stageStatus: LeadStageStatus;
   score: number;
   temperature: LeadTemperature;
   estimatedValue: number;
+  nextAction: string;
+  nextActionDue: string;
+  managerOutcomeNote: string;
+  ruleTag: string;
   bant: BantState;
-  budgetLabel: string;
-  authorityLabel: string;
-  needLabel: string;
-  timingLabel: string;
   verifiedDomain: boolean;
   lastSignal: string;
   convertedToOppId?: string;
@@ -60,9 +56,9 @@ export interface Lead {
 
 export type OpportunityStage =
   | 'Discovery'
-  | 'Proposal Presented'
-  | 'Negotiation & Legal'
-  | 'Closed Won';
+  | 'Proposal'
+  | 'Negotiation'
+  | 'Won';
 
 export interface Opportunity {
   id: string;
@@ -93,7 +89,7 @@ export interface Quote {
   opportunityId: string;
   company: string;
   owner: string;
-  status: 'Draft' | 'Sent' | 'Accepted';
+  status: 'Draft' | 'Sent' | 'Accepted' | 'Superseded';
   createdAt: string;
   sha256: string;
   items: QuoteLineItem[];
@@ -107,7 +103,7 @@ export interface SalesOrder {
   company: string;
   poNumber: string;
   totalAmount: number;
-  status: 'Orchestrated' | 'Provisioned';
+  status: 'Committed' | 'Provisioned';
   webhooksDispatched: number;
   createdAt: string;
   invoiceId?: string;
@@ -119,7 +115,7 @@ export interface Invoice {
   company: string;
   totalAmount: number;
   collectedAmount: number;
-  status: 'Open' | 'Partially Paid' | 'Settled' | 'Voided';
+  status: 'Draft' | 'Issued' | 'Part Paid' | 'Paid' | 'Overdue' | 'Voided';
   dueDate: string;
   paymentTerms: string;
 }
@@ -139,9 +135,9 @@ export interface CalendarEvent {
   title: string;
   company: string;
   owner: string;
-  date: string; // YYYY-MM-DD
-  timeSlot: string; // HH:00
-  type: 'Pitch Call' | 'RFP Sync' | 'Executive Review' | 'Onboarding';
+  date: string;
+  timeSlot: string;
+  type: 'Discovery Demo' | 'Pilot Review' | 'Proposal Sync' | 'Onboarding';
 }
 
 export interface AuditLogEntry {
@@ -152,4 +148,15 @@ export interface AuditLogEntry {
   action: string;
   entity: string;
   checksum: string;
+}
+
+export interface ModuleFamilySpec {
+  id: string;
+  code: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  workspaceTab: WorkspaceTab;
+  highlights: string[];
+  guardrails: string[];
 }

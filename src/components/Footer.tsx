@@ -1,313 +1,66 @@
 import React from 'react';
-import { AppView, WorkspaceTab } from '../types/dex';
+import { WorkspaceTab } from '../types/dex';
 
 interface FooterProps {
-  onNavigate: (view: AppView) => void;
+  onNavigateHomeSection: (sectionId: string) => void;
   onOpenWorkspaceTab: (tab: WorkspaceTab) => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenWorkspaceTab }) => {
-  const goView = (view: AppView) => {
-    onNavigate(view);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+const FOOTER_LINKS: { id: string; label: string }[] = [
+  { id: 'modules', label: 'Modules' },
+  { id: 'sales-path', label: 'Sales Path' },
+  { id: 'intelligence', label: 'Lead Scoring' },
+  { id: 'governance', label: 'Governance' },
+  { id: 'plans', label: 'Pricing' },
+];
 
-  const goTab = (tab: WorkspaceTab) => {
-    onOpenWorkspaceTab(tab);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
+export const Footer: React.FC<FooterProps> = ({
+  onNavigateHomeSection,
+  onOpenWorkspaceTab,
+}) => {
   return (
-    <footer className="w-full bg-surface-container-low pt-16 pb-12 border-t border-slate-border/70">
-      <div className="max-w-7xl mx-auto px-4 md:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-10 pb-12 border-b border-slate-border">
-          <div className="lg:col-span-2 flex flex-col justify-between pr-0 lg:pr-8">
-            <div className="space-y-4">
+    <footer className="colakin-blue-band text-light-on-primary">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 py-14 flex flex-col gap-gutter-xl">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+          <div>
+            <h2 className="font-display text-display-md-mobile md:text-display-md text-light-on-primary">
+              Connect with us
+            </h2>
+            <p className="font-body text-body-md text-light-inverse-on-surface mt-1">
+              DeX Sales — From first contact to money received
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-gutter-lg font-label text-label-lg text-light-on-primary">
+            {FOOTER_LINKS.map((link) => (
               <button
+                key={link.id}
                 type="button"
-                onClick={() => goView('home')}
-                className="flex items-center gap-1 cursor-pointer text-left"
+                onClick={() => onNavigateHomeSection(link.id)}
+                className="hover:underline cursor-pointer"
               >
-                <span className="text-xl text-on-surface tracking-tight font-extrabold font-display">
-                  DeX
-                </span>
-                <span className="w-2 h-2 rounded-full bg-primary-container inline-block shadow-[0_0_8px_#2563EB]" />
-                <span className="text-xl text-primary tracking-tight font-semibold ml-0.5 font-display">
-                  Sales
-                </span>
-                <span className="text-xs text-on-surface-variant font-normal ml-1">by Colakin</span>
+                {link.label}
               </button>
-              <p className="text-sm text-on-surface-variant max-w-sm leading-relaxed">
-                One connected system from intent to production. Deterministic engineering across
-                every stage of the commercial lifecycle.
-              </p>
-              <div className="flex flex-wrap items-center gap-2 pt-1 text-xs font-semibold text-secondary">
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container">
-                  <span className="material-symbols-outlined text-[14px] text-primary">
-                    verified_user
-                  </span>
-                  SOC 2 Type II Certified
-                </span>
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container">
-                  <span className="material-symbols-outlined text-[14px] text-primary">
-                    security
-                  </span>
-                  ISO/IEC 27001
-                </span>
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container">
-                  <span className="material-symbols-outlined text-[14px] text-primary">
-                    accessibility_new
-                  </span>
-                  WCAG 2.1 AA
-                </span>
-              </div>
-            </div>
-            <div className="mt-6">
-              <p className="font-mono text-xs text-outline">
-                Platform Architecture:{' '}
-                <span className="text-primary font-semibold">Deterministic Lead-to-Cash 1.0</span>
-              </p>
-            </div>
-          </div>
-
-          <div className="space-y-3">
-            <h4 className="text-[11px] uppercase tracking-wider text-on-surface font-bold">
-              Lead to Cash
-            </h4>
-            <ul className="space-y-2 text-xs">
-              <li>
-                <button
-                  type="button"
-                  onClick={() => goTab('leads')}
-                  className="text-on-surface-variant hover:text-primary transition-colors cursor-pointer"
-                >
-                  Leads Engine
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => goTab('opportunities')}
-                  className="text-on-surface-variant hover:text-primary transition-colors cursor-pointer"
-                >
-                  Opportunities Matrix
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => goTab('quotes')}
-                  className="text-on-surface-variant hover:text-primary transition-colors cursor-pointer"
-                >
-                  Quotes &amp; Dynamic PDF
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => goTab('orders')}
-                  className="text-on-surface-variant hover:text-primary transition-colors cursor-pointer"
-                >
-                  Order Orchestration
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => goTab('invoices')}
-                  className="text-on-surface-variant hover:text-primary transition-colors cursor-pointer"
-                >
-                  Invoices &amp; Billing
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => goTab('revenue')}
-                  className="text-on-surface-variant hover:text-primary transition-colors cursor-pointer"
-                >
-                  Earned Revenue Engine
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => goTab('governance')}
-                  className="text-on-surface-variant hover:text-primary transition-colors cursor-pointer"
-                >
-                  Governance &amp; Audit
-                </button>
-              </li>
-            </ul>
-          </div>
-
-          <div className="space-y-3">
-            <h4 className="text-[11px] uppercase tracking-wider text-on-surface font-bold">
-              Platform
-            </h4>
-            <ul className="space-y-2 text-xs">
-              <li>
-                <button
-                  type="button"
-                  onClick={() => goView('modules')}
-                  className="text-on-surface-variant hover:text-primary transition-colors cursor-pointer"
-                >
-                  Core Architecture
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => goView('platform')}
-                  className="text-on-surface-variant hover:text-primary transition-colors cursor-pointer"
-                >
-                  Autonomous Workflows
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => goView('pricing')}
-                  className="text-on-surface-variant hover:text-primary transition-colors cursor-pointer"
-                >
-                  Enterprise Tiers
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => goView('pipeline')}
-                  className="text-on-surface-variant hover:text-primary transition-colors cursor-pointer"
-                >
-                  Pipeline Blueprint
-                </button>
-              </li>
-            </ul>
-          </div>
-
-          <div className="space-y-3">
-            <h4 className="text-[11px] uppercase tracking-wider text-on-surface font-bold">
-              Resources
-            </h4>
-            <ul className="space-y-2 text-xs">
-              <li>
-                <button
-                  type="button"
-                  onClick={() => goView('docs')}
-                  className="text-on-surface-variant hover:text-primary transition-colors cursor-pointer"
-                >
-                  Documentation
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => goView('docs')}
-                  className="text-on-surface-variant hover:text-primary transition-colors cursor-pointer"
-                >
-                  API Reference
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => goView('docs')}
-                  className="text-on-surface-variant hover:text-primary transition-colors cursor-pointer"
-                >
-                  Security &amp; Compliance
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => goView('docs')}
-                  className="text-on-surface-variant hover:text-primary transition-colors cursor-pointer"
-                >
-                  WCAG 2.1 AA Checklist
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => goView('docs')}
-                  className="text-on-surface-variant hover:text-primary transition-colors cursor-pointer"
-                >
-                  Developer SDKs
-                </button>
-              </li>
-            </ul>
-          </div>
-
-          <div className="space-y-3">
-            <h4 className="text-[11px] uppercase tracking-wider text-on-surface font-bold">
-              Company
-            </h4>
-            <ul className="space-y-2 text-xs">
-              <li>
-                <button
-                  type="button"
-                  onClick={() => goView('company')}
-                  className="text-on-surface-variant hover:text-primary transition-colors cursor-pointer"
-                >
-                  About Colakin
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => goView('company')}
-                  className="text-on-surface-variant hover:text-primary transition-colors cursor-pointer"
-                >
-                  Leadership
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => goView('company')}
-                  className="text-on-surface-variant hover:text-primary transition-colors cursor-pointer"
-                >
-                  Trust Center
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => goView('company')}
-                  className="text-on-surface-variant hover:text-primary transition-colors cursor-pointer"
-                >
-                  Privacy Policy
-                </button>
-              </li>
-            </ul>
+            ))}
+            <button
+              type="button"
+              onClick={() => onOpenWorkspaceTab('leads')}
+              className="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-light-on-primary transition-colors cursor-pointer"
+            >
+              Interactive CRM
+            </button>
           </div>
         </div>
 
-        <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-outline">
-          <p>© 2026 DeX by Colakin Inc. All rights reserved.</p>
-          <div className="flex items-center gap-6">
-            <button
-              type="button"
-              onClick={() => goView('company')}
-              className="text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer"
-            >
-              Terms of Service
-            </button>
-            <button
-              type="button"
-              onClick={() => goView('docs')}
-              className="text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer"
-            >
-              Security Overview
-            </button>
-            <button
-              type="button"
-              onClick={() => goView('company')}
-              className="text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer"
-            >
-              Sub-processors
-            </button>
+        <div className="pt-6 border-t border-light-primary-container flex flex-col sm:flex-row items-center justify-between gap-gutter-md font-body text-body-sm text-light-inverse-on-surface">
+          <div className="flex items-center gap-gutter-md">
+            <span>Australia</span>
+            <span>•</span>
+            <span>India</span>
+            <span>•</span>
+            <span>United States</span>
           </div>
+          <span>© 2026 COLAKIN PTY LTD • ALL RIGHTS RESERVED</span>
         </div>
       </div>
     </footer>
